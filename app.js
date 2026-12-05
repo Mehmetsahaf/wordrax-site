@@ -8,25 +8,25 @@
   const META = {"janissary":{"w":288,"h":219,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"roman":{"w":288,"h":223,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":5,"ms":150},"hit":{"n":6,"ms":150}}},"viking":{"w":297,"h":217,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"english":{"w":302,"h":217,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"mongol":{"w":285,"h":217,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"samurai":{"w":276,"h":216,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"arab":{"w":295,"h":218,"anim":{"idle":{"n":3,"ms":300},"attack":{"n":6,"ms":150},"victory":{"n":6,"ms":150},"hit":{"n":6,"ms":150}}},"african":{"w":205,"h":208,"anim":{"idle":{"n":2,"ms":400},"attack":{"n":6,"ms":250},"victory":{"n":2,"ms":250},"hit":{"n":6,"ms":120}}}};
 
   const CHARS = [
-    { id: 'janissary', name: 'Yeniçeri', title: 'Osmanlı Öncüsü', origin: 'Osmanlı İmparatorluğu', color: '#E53935', quote: '"Fear none, defend the realm!"', arena: 'throne_room' },
-    { id: 'roman', name: 'Lejyoner', title: 'Centurion Lejyoner', origin: 'Roma İmparatorluğu', color: '#E0407F', quote: '"Veni, vidi, vici!"', arena: 'colosseum' },
-    { id: 'viking', name: 'Viking', title: 'Kuzeyli Berserker', origin: 'İskandinavya', color: '#29A3E6', quote: '"Victory or Valhalla!"', arena: 'pirate_ship' },
-    { id: 'english', name: 'Şövalye', title: 'Haçlı Şövalye', origin: 'İngiltere Krallığı', color: '#A86BE0', quote: '"By faith and sharp steel!"', arena: 'village' },
-    { id: 'mongol', name: 'Moğol', title: 'Bozkır Atlı Okçusu', origin: 'Moğol İmparatorluğu', color: '#F58A1F', quote: '"The open sky knows no master!"', arena: 'warcamp' },
-    { id: 'samurai', name: 'Samuray', title: 'Gölge Ronin', origin: 'Feodal Japonya', color: '#1FB5A3', quote: '"Death before dishonor!"', arena: 'forest' },
-    { id: 'arab', name: 'Muhafız', title: 'Çöl Kılıç Muhafızı', origin: 'Arap Halifeliği', color: '#D4AF37', quote: '"As swift as the desert storm!"', arena: 'olympus' },
-    { id: 'african', name: 'Zulu Şefi', title: 'Mızraklı Savaşçı', origin: 'Afrika Krallıkları', color: '#F0602D', quote: '"The lion never bows!"', arena: 'colosseum' },
+    { id: 'janissary', name: 'Janissary', title: 'Ottoman Vanguard', origin: 'Ottoman Empire', color: '#E53935', quote: '"Fear none, defend the realm!"', arena: 'throne_room' },
+    { id: 'roman', name: 'Legionary', title: 'Centurion Legionary', origin: 'Roman Empire', color: '#E0407F', quote: '"Veni, vidi, vici!"', arena: 'colosseum' },
+    { id: 'viking', name: 'Viking', title: 'Norse Berserker', origin: 'Scandinavia', color: '#29A3E6', quote: '"Victory or Valhalla!"', arena: 'pirate_ship' },
+    { id: 'english', name: 'Knight', title: 'Crusader Knight', origin: 'Kingdom of England', color: '#A86BE0', quote: '"By faith and sharp steel!"', arena: 'village' },
+    { id: 'mongol', name: 'Mongol', title: 'Steppe Horse Archer', origin: 'Mongol Empire', color: '#F58A1F', quote: '"The open sky knows no master!"', arena: 'warcamp' },
+    { id: 'samurai', name: 'Samurai', title: 'Shadow Ronin', origin: 'Feudal Japan', color: '#1FB5A3', quote: '"Death before dishonor!"', arena: 'forest' },
+    { id: 'arab', name: 'Sentinel', title: 'Desert Scimitar Guard', origin: 'Arabian Caliphate', color: '#D4AF37', quote: '"As swift as the desert storm!"', arena: 'olympus' },
+    { id: 'african', name: 'Chieftain', title: 'Zulu Spear Warrior', origin: 'African Kingdoms', color: '#F0602D', quote: '"The lion never bows!"', arena: 'colosseum' },
   ];
   const byId = Object.fromEntries(CHARS.map(c => [c.id, c]));
 
   const LEAGUES = [
-    { n: 1, name: 'AMATÖR', elo: '0 – 199', arena: 'Büyülü Orman', img: 'forest', color: '#B8B8B8' },
-    { n: 2, name: 'ÇAYLAK', elo: '200 – 499', arena: 'Savaşçı Köyü', img: 'village', color: '#38A6FF' },
-    { n: 3, name: 'BRONZ', elo: '500 – 999', arena: 'Savaş Kampı', img: 'warcamp', color: '#E08A4B' },
-    { n: 4, name: 'GÜMÜŞ', elo: '1000 – 1799', arena: 'Korsan Gemisi', img: 'pirate_ship', color: '#D7E1F5' },
-    { n: 5, name: 'ALTIN', elo: '1800 – 2499', arena: 'Büyük Kolezyum', img: 'colosseum', color: '#FFD54A' },
-    { n: 6, name: 'ELMAS', elo: '2500 – 3199', arena: 'Taht Salonu', img: 'throne_room', color: '#00E5FF' },
-    { n: 7, name: 'PRO', elo: '3200+', arena: 'Zeus Zirvesi', img: 'olympus', color: '#C77DFF' },
+    { n: 1, name: 'AMATEUR', elo: '0 – 199', arena: 'Enchanted Forest', img: 'forest', color: '#B8B8B8' },
+    { n: 2, name: 'ROOKIE', elo: '200 – 499', arena: 'Warrior Village', img: 'village', color: '#38A6FF' },
+    { n: 3, name: 'BRONZE', elo: '500 – 999', arena: 'Frontline Warcamp', img: 'warcamp', color: '#E08A4B' },
+    { n: 4, name: 'SILVER', elo: '1000 – 1799', arena: 'Pirate Galleon', img: 'pirate_ship', color: '#D7E1F5' },
+    { n: 5, name: 'GOLD', elo: '1800 – 2499', arena: 'Grand Colosseum', img: 'colosseum', color: '#FFD54A' },
+    { n: 6, name: 'DIAMOND', elo: '2500 – 3199', arena: 'Royal Throne Room', img: 'throne_room', color: '#00E5FF' },
+    { n: 7, name: 'PRO', elo: '3200+', arena: 'Mount Olympus', img: 'olympus', color: '#C77DFF' },
   ];
 
   const QUESTIONS = [
@@ -81,7 +81,7 @@
   sndBtn.addEventListener('click', () => {
     soundOn = !soundOn;
     sndBtn.setAttribute('aria-pressed', soundOn);
-    sndBtn.textContent = soundOn ? '🔊 Ses açık' : '🔇 Ses kapalı';
+    sndBtn.textContent = soundOn ? '🔊 Sound on' : '🔇 Sound off';
     if (soundOn && !ac) ac = new (window.AudioContext || window.webkitAudioContext)();
     if (soundOn) blip([660, 880], .08);
   });
@@ -153,7 +153,7 @@
       bg.style.backgroundImage = `url(assets/arenas/${c.arena}.png)`;
       sc.style.setProperty('--c', c.color);
       $('#scName').textContent = c.name; $('#scTitle').textContent = c.title;
-      $('#scOrigin').textContent = c.origin.toLocaleUpperCase('tr'); $('#scQuote').textContent = c.quote;
+      $('#scOrigin').textContent = c.origin.toUpperCase(); $('#scQuote').textContent = c.quote;
       setSprite(spr, id, 'victory', { once: true, then: () => setAnim('idle') });
       moveBtns.forEach(b => b.classList.toggle('on', b.dataset.anim === 'idle'));
     }
@@ -180,13 +180,13 @@
 
     CHARS.forEach(c => {
       const li = document.createElement('li');
-      li.innerHTML = `<button aria-pressed="false" aria-label="${c.name}"><div class="spr"></div>${c.name.toLocaleUpperCase('tr')}</button>`;
+      li.innerHTML = `<button aria-pressed="false" aria-label="${c.name}"><div class="spr"></div>${c.name.toUpperCase()}</button>`;
       const b = li.firstChild; setSprite(b.querySelector('.spr'), c.id, 'idle');
       b.addEventListener('click', () => {
         me = c.id; SFX.select();
         pick.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
         setSprite(b.querySelector('.spr'), c.id, 'victory', { once: true, then: () => setSprite(b.querySelector('.spr'), c.id, 'idle') });
-        start.disabled = false; start.textContent = `▶ ${c.name} ile başla`;
+        start.disabled = false; start.textContent = `▶ Fight as ${c.name}`;
       });
       pick.appendChild(li);
     });
@@ -204,8 +204,8 @@
       foe = shuffle(CHARS.filter(c => c.id !== me))[0].id;
       qs = shuffle(QUESTIONS).slice(0, ROUNDS); qi = 0; hpA = hpB = 100; correct = 0; fastest = 99;
       $('#gArena').style.backgroundImage = `url(assets/arenas/${byId[foe].arena}.png)`;
-      $('#gNameA').textContent = byId[me].name.toLocaleUpperCase('tr') + ' (SEN)';
-      $('#gNameB').textContent = byId[foe].name.toLocaleUpperCase('tr');
+      $('#gNameA').textContent = byId[me].name.toUpperCase() + ' (YOU)';
+      $('#gNameB').textContent = byId[foe].name.toUpperCase();
       setSprite(A, me, 'idle'); setSprite(B, foe, 'idle'); hud();
       show('bat'); ask();
     }
@@ -257,10 +257,10 @@
       setTimeout(() => {
         $('#gKo').textContent = ko ? 'K.O.' : (win ? 'VICTORY!' : 'GAME OVER');
         $('#gKo').style.color = win ? 'var(--yellow)' : 'var(--pink)';
-        const fast = fastest < 99 ? ` En hızlı cevabın <b>${fastest.toFixed(1)} sn</b>.` : '';
+        const fast = fastest < 99 ? ` Fastest answer: <b>${fastest.toFixed(1)}s</b>.` : '';
         $('#gRes').innerHTML = win
-          ? `<b>${byId[me].name}</b> arenadan galip çıktı! ${correct}/${qs.length} doğru.${fast} Gerçek rakiplere hazırsın.`
-          : `<b>${byId[foe].name}</b> bu sefer kazandı. ${correct}/${qs.length} doğru.${fast} Bir tur daha?`;
+          ? `<b>${byId[me].name}</b> wins the arena! ${correct}/${qs.length} correct.${fast} You're ready for real rivals.`
+          : `<b>${byId[foe].name}</b> takes this one. ${correct}/${qs.length} correct.${fast} One more round?`;
         show('res');
       }, 1400);
     }
