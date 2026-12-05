@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wordrax — English Battle Arena</title>
+  <meta name="description" content="Wordrax, İngilizce soruları gerçek zamanlı 1v1 düelloya çeviren piksel savaş oyunu. 8 savaşçı, 7 lig, 7 arena. Yakında iOS ve Android'de.">
+  <meta name="theme-color" content="#07060D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Wordrax — English Battle Arena">
+  <meta property="og:description" content="İngilizce bil. Rakibine vur. 8 savaşçı, 7 lig, gerçek zamanlı düello.">
+  <meta property="og:url" content="https://mehmetsahaf.github.io/wordrax-site/">
+  <meta property="og:image" content="https://mehmetsahaf.github.io/wordrax-site/assets/media/og.png">
+  <meta property="og:image:width" content="1080">
+  <meta property="og:image:height" content="1350">
+  <link rel="canonical" href="https://mehmetsahaf.github.io/wordrax-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/media/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">İçeriğe geç</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__in">
+      <a href="#top" class="brand" aria-label="Wordrax ana sayfa">
+        <img src="assets/media/favicon.png" alt="" width="32" height="32">
+        <span>WORDRAX</span>
+      </a>
+      <nav class="nav__links" aria-label="Ana menü">
+        <a href="#nasil">Nasıl oynanır</a>
+        <a href="#savascilar">Savaşçılar</a>
+        <a href="#ligler">Ligler</a>
+        <a href="#demo">Demo</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <a class="btn btn--sm btn--yellow" href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Takip et</a>
+      <button class="nav__burger" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="wrap hero__in">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="dot"></span> ENGLISH BATTLE ARENA</p>
+          <h1>İngilizce bil.<br><span class="hl">Rakibine vur.</span></h1>
+          <p class="lead">Wordrax, İngilizce soruları gerçek zamanlı 1v1 düelloya çeviren piksel savaş oyunu. Ne kadar hızlı cevaplarsan darbe o kadar sert iner.</p>
+          <div class="hero__cta">
+            <a class="btn btn--yellow" href="#demo">▶ Demoyu oyna</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Instagram'da takip et</a>
+          </div>
+          <div class="stores">
+            <span class="store"><span class="store__i" aria-hidden="true">◆</span><span><small>Yakında</small>App Store</span></span>
+            <span class="store"><span class="store__i" aria-hidden="true">▶</span><span><small>Yakında</small>Google Play</span></span>
+          </div>
+        </div>
+
+        <div class="hero__stage" aria-label="Yeniçeri ve Viking düellosu animasyonu">
+          <div class="hud">
+            <div class="hud__side"><span class="hud__name">YENİÇERİ</span><div class="bar"><i class="bar__fill bar__fill--g" id="heroHpA" style="width:100%"></i></div></div>
+            <span class="vs">VS</span>
+            <div class="hud__side hud__side--r"><span class="hud__name">VİKİNG</span><div class="bar"><i class="bar__fill bar__fill--p" id="heroHpB" style="width:100%"></i></div></div>
+          </div>
+          <div class="hero__q" id="heroQ">
+            <span class="tag">VOCABULARY</span>
+            <p>Synonym of <b>"brave"</b>?</p>
+            <div class="hero__opts"><span>Timid</span><span class="ok" id="heroOk">Courageous</span><span>Lazy</span><span>Polite</span></div>
+          </div>
+          <div class="fighters">
+            <div class="spr hero__a" data-c="janissary" data-a="idle"></div>
+            <div class="popup" id="heroPop">-25 CRITICAL!</div>
+            <div class="spr hero__b flip" data-c="viking" data-a="idle"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats">
+          <li><b>8</b><span>tarihi savaşçı</span></li>
+          <li><b>7</b><span>lig ve arena</span></li>
+          <li><b>1v1</b><span>gerçek zamanlı düello</span></li>
+          <li><b>ELO</b><span>dereceli eşleşme</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section class="sec" id="nasil">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2>Üç adımda arenaya çık</h2>
+          <p class="sub">Kelime ezberlemek yerine bilgini canlı bir rakibe karşı kullan. Her doğru cevap bir saldırı, her saniye bir puan.</p>
+        </header>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__n">01</span>
+            <div class="step__art"><div class="spr" data-c="samurai" data-a="victory"></div></div>
+            <h3>Savaşçını seç</h3>
+            <p>Yeniçeri'den Samuray'a 8 tarihi savaşçıdan birini seç. Her birinin kendi animasyonları ve savaş narası var.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">02</span>
+            <div class="step__art step__art--q"><span class="mini-q">She ___ to school.</span><span class="mini-a">goes</span><span class="mini-t">⏱ 7</span></div>
+            <h3>En hızlı sen cevapla</h3>
+            <p>Rakibinle aynı soruyu görürsün. Doğru cevap 50 puan, kalan her saniye +10 puan getirir. Hız, hasardır.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">03</span>
+            <div class="step__art step__art--elo"><span class="elo">+24 ELO</span><span class="lg">BRONZ → GÜMÜŞ</span></div>
+            <h3>Lig atla</h3>
+            <p>Kazandıkça ELO toplar, Amatör'den Pro'ya yeni arenaların kilidini açarsın. Lig yükseldikçe sorular zorlaşır.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FIGHTERS -->
+    <section class="sec sec--dark" id="savascilar">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">SELECT YOUR FIGHTER</p>
+          <h2>8 savaşçı. Tek silah: İngilizce.</h2>
+          <p class="sub">Bir savaşçıya tıkla, arenasını ve hareketlerini gör.</p>
+        </header>
+        <div class="roster">
+          <div class="showcase" id="showcase">
+            <div class="showcase__bg" id="scBg"></div>
+            <div class="showcase__stage"><div class="spr" id="scSpr" data-c="janissary" data-a="idle"></div></div>
+            <div class="showcase__info">
+              <p class="showcase__origin" id="scOrigin">Osmanlı İmparatorluğu</p>
+              <h3 id="scName">Yeniçeri</h3>
+              <p class="showcase__title" id="scTitle">Osmanlı Öncüsü</p>
+              <blockquote id="scQuote">"Fear none, defend the realm!"</blockquote>
+              <div class="showcase__moves" role="group" aria-label="Animasyon">
+                <button data-anim="idle" class="on">Bekle</button>
+                <button data-anim="attack">Saldır</button>
+                <button data-anim="victory">Zafer</button>
+                <button data-anim="hit">Hasar</button>
+              </div>
+            </div>
+          </div>
+          <ul class="roster__grid" id="rosterGrid" role="listbox" aria-label="Savaşçılar"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAGUES -->
+    <section class="sec" id="ligler">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">RANKED MODE</p>
+          <h2>7 lig, 7 arena</h2>
+          <p class="sub">Sadece kendi liginden rakiplerle eşleşirsin. Yeni başlayan biri asla Pro bir oyuncuya denk gelmez.</p>
+        </header>
+      </div>
+      <div class="leagues" id="leagues" tabindex="0" aria-label="Ligler listesi, yatay kaydırılabilir"></div>
+    </section>
+
+    <!-- DEMO -->
+    <section class="sec sec--dark" id="demo">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">TRY IT NOW</p>
+          <h2>Mini düello</h2>
+          <p class="sub">5 soru, her biri için 10 saniye. Doğru cevapla saldır, yanlışta hasar al. Gerçek oyunda rakibin gerçek bir oyuncu.</p>
+        </header>
+
+        <div class="monitor">
+          <div class="monitor__screen" id="game">
+            <!-- select -->
+            <div class="g-screen" id="gSelect">
+              <p class="g-title">SELECT YOUR FIGHTER</p>
+              <ul class="g-pick" id="gPick"></ul>
+              <button class="btn btn--yellow" id="gStart" disabled>Savaşçı seç</button>
+            </div>
+            <!-- battle -->
+            <div class="g-screen" id="gBattle" hidden>
+              <div class="g-arena" id="gArena"></div>
+              <div class="hud hud--game">
+                <div class="hud__side"><span class="hud__name" id="gNameA">SEN</span><div class="bar"><i class="bar__fill bar__fill--g" id="gHpA"></i></div></div>
+                <span class="vs" id="gRound">1/5</span>
+                <div class="hud__side hud__side--r"><span class="hud__name" id="gNameB">RAKİP</span><div class="bar"><i class="bar__fill bar__fill--p" id="gHpB"></i></div></div>
+              </div>
+              <div class="g-q">
+                <div class="g-q__top"><span class="tag" id="gCat">VOCABULARY</span><span class="g-timer" id="gTimer">10</span></div>
+                <p id="gText">…</p>
+                <div class="g-time"><i id="gTimeBar"></i></div>
+                <div class="g-opts" id="gOpts"></div>
+              </div>
+              <div class="fighters fighters--game">
+                <div class="spr" id="gA" data-c="janissary" data-a="idle"></div>
+                <div class="popup" id="gPop"></div>
+                <div class="spr flip" id="gB" data-c="viking" data-a="idle"></div>
+              </div>
+            </div>
+            <!-- result -->
+            <div class="g-screen" id="gResult" hidden>
+              <p class="g-ko" id="gKo">K.O.</p>
+              <p class="g-res" id="gRes"></p>
+              <div class="g-resbtns">
+                <button class="btn btn--yellow" id="gAgain">Tekrar oyna</button>
+                <a class="btn btn--ghost" href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Lansmanı kaçırma</a>
+              </div>
+            </div>
+          </div>
+          <div class="monitor__base">
+            <span>WRX-84</span>
+            <button class="sound" id="sound" aria-pressed="false">🔇 Ses kapalı</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="sec" id="ozellikler">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">FEATURES</p>
+          <h2>Rekabet için tasarlandı</h2>
+        </header>
+        <div class="feats">
+          <article class="feat"><span class="feat__i">⚔️</span><h3>Gerçek zamanlı 1v1</h3><p>Lobideki oyunculardan biriyle saniyeler içinde eşleş, aynı soruya aynı anda cevap verin.</p></article>
+          <article class="feat"><span class="feat__i">⏱️</span><h3>Hız = hasar</h3><p>Doğru cevap 50 puan, kalan her saniye +10. Bilmek yetmez, hızlı da olmalısın.</p></article>
+          <article class="feat"><span class="feat__i">📈</span><h3>Dereceli ELO</h3><p>7 katmanlı lig sistemi ve lige göre zorlaşan sorular. Her maç seni bir adım ileri taşır.</p></article>
+          <article class="feat"><span class="feat__i">🏅</span><h3>Rozetler</h3><p>First Blood, Hat Trick, Speed Demon, Flawless… Başarılarını profilinde sergile.</p></article>
+          <article class="feat"><span class="feat__i">⚡</span><h3>Enerji sistemi</h3><p>5 enerji barı, her saat bir tanesi dolar. Kısa ve yoğun oturumlar için ideal.</p></article>
+          <article class="feat"><span class="feat__i">🕹️</span><h3>Retro piksel dünya</h3><p>Ormandan Olimpos'a el yapımı piksel arenalar ve animasyonlu savaşçılar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="sec sec--dark social">
+      <div class="wrap social__in">
+        <div class="phone">
+          <video src="assets/media/quiz.mp4" poster="assets/media/quiz-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Wordrax quiz düellosu Reels videosu"></video>
+        </div>
+        <div class="social__copy">
+          <p class="eyebrow">@WORDRAXLAB</p>
+          <h2>Her gün yeni bir soru, yeni bir düello</h2>
+          <p class="sub">Günün sorusu, savaşçı tanıtımları ve geliştirme günlüğü Instagram'da. Lansman tarihini ilk duyan sen ol.</p>
+          <a class="btn btn--yellow" href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Instagram'da takip et</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sec" id="sss">
+      <div class="wrap wrap--narrow">
+        <header class="sec__head">
+          <p class="eyebrow">FAQ</p>
+          <h2>Sık sorulan sorular</h2>
+        </header>
+        <div class="faq">
+          <details><summary>Wordrax ne zaman çıkıyor?</summary><p>Oyun geliştirme aşamasında. Kesin tarih ve erken erişim duyuruları Instagram hesabımızdan (@wordraxlab) paylaşılacak.</p></details>
+          <details><summary>Hangi platformlarda olacak?</summary><p>Wordrax iOS ve Android için geliştiriliyor; App Store ve Google Play'de yayınlanacak.</p></details>
+          <details><summary>İngilizcem zayıf, oynayabilir miyim?</summary><p>Evet. Herkes Amatör ligden başlar ve sadece kendi ligindeki oyuncularla eşleşir. Sorular lig yükseldikçe zorlaşır.</p></details>
+          <details><summary>Rakiplerim gerçek oyuncular mı?</summary><p>Evet, eşleşme lobideki gerçek oyuncular arasında, gerçek zamanlı yapılır.</p></details>
+          <details><summary>İnternet bağlantısı gerekiyor mu?</summary><p>Evet. Düellolar canlı oynandığı için çevrimiçi olman gerekir.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="cta__bg" aria-hidden="true"></div>
+      <div class="wrap cta__in">
+        <p class="pixel-logo">WORDRAX</p>
+        <h2>Arena açılmak üzere.</h2>
+        <p class="sub">İlk düellolara katılan oyuncular arasında olmak için takipte kal.</p>
+        <div class="hero__cta hero__cta--c">
+          <a class="btn btn--yellow" href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Instagram'da takip et</a>
+          <a class="btn btn--ghost" href="#demo">Demoyu tekrar oyna</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <a href="#top" class="brand"><img src="assets/media/favicon.png" alt="" width="28" height="28"><span>WORDRAX</span></a>
+      <p>© 2026 Wordrax · English Battle Arena</p>
+      <a href="https://www.instagram.com/wordraxlab/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
